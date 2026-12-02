@@ -1,0 +1,169 @@
+:root {
+  --title-size: clamp(4rem, min(40vw, 40vmin), 40rem);
+  --image-size: 300px;
+  --page-blue: #0078c9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 18% 22%,
+      rgb(56 173 235 / 52%),
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 82% 78%,
+      rgb(0 105 205 / 48%),
+      transparent 48%
+    ),
+    linear-gradient(135deg, #0077cc 0%, var(--page-blue) 50%, #007dce 100%);
+  background-size:
+    135% 135%,
+    130% 130%,
+    100% 100%;
+  animation: background-drift 12s ease-in-out infinite alternate;
+  will-change: background-position;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: -28%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 18% 28%,
+      rgb(112 211 255 / 82%),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 78% 72%,
+      rgb(0 153 255 / 76%),
+      transparent 29%
+    ),
+    radial-gradient(
+      circle at 52% 105%,
+      rgb(0 83 215 / 66%),
+      transparent 32%
+    ),
+    conic-gradient(
+      from 140deg at 50% 50%,
+      rgb(0 86 205 / 30%),
+      rgb(0 184 255 / 34%),
+      rgb(0 86 205 / 30%)
+    );
+  filter: blur(12px);
+  animation: gradient-clouds 7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.artwork {
+  position: relative;
+  z-index: 1;
+}
+
+@supports (color: color(display-p3 0 0 0)) {
+  body {
+    background:
+      radial-gradient(
+        circle at 18% 22%,
+        color(display-p3 0.52 0.98 0.96 / 0.58),
+        transparent 44%
+      ),
+      radial-gradient(
+        circle at 82% 78%,
+        color(display-p3 0.72 0.68 0.78 / 0.52),
+        transparent 48%
+      ),
+      linear-gradient(
+        135deg,
+        color(display-p3 0.01 0.45 0.82),
+        color(display-p3 0.005 0.39 0.73),
+        color(display-p3 0.01 0.48 0.86)
+      );
+  }
+}
+
+@keyframes background-drift {
+  0% {
+    background-position:
+      0% 0%,
+      100% 100%,
+      0% 0%;
+  }
+  100% {
+    background-position:
+      100% 100%,
+      0% 0%,
+      100% 100%;
+  }
+}
+
+@keyframes gradient-clouds {
+  0% {
+    transform: translate3d(-15%, -10%, 0) scale(0.9) rotate(-5deg);
+  }
+  100% {
+    transform: translate3d(15%, 12%, 0) scale(1.16) rotate(5deg);
+  }
+}
+
+.artwork {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.wordmark,
+.toast {
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+
+.wordmark {
+  margin: 0;
+  font-family:
+    ui-rounded,
+    "SF Pro Rounded",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  font-size: var(--title-size);
+  font-weight: 800;
+  line-height: 0.82;
+  text-align: center;
+  letter-spacing: 0.015em;
+}
+
+.wordmark--back {
+  z-index: 1;
+  color: #fff;
+}
+
+.toast {
+  z-index: 2;
+  width: min(var(--image-size), 100svw, 100svh);
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+}
+
+.wordmark--front {
+  z-index: 5;
+  color: rgb(255 255 255 / 30%);
+  -webkit-text-stroke: clamp(1px, 0.16vmin, 1px) rgb(255 255 255 / 75%);
+}
